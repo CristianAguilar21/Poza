@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>La Poza – Juego interactivo</title>
   <style>
-    :root{
+    :root {
       --bg:#0e141b;
       --panel:#141b23;
       --accent:#59d977;
@@ -18,29 +18,16 @@
       --shadow: 0 6px 24px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.05);
       --radius:14px;
     }
-
-    *{ box-sizing:border-box }
-    html,body{ height:100% }
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial;
-      color:var(--text);
-      background: linear-gradient(180deg, #0b1117, #0e141b 30% 70%, #0b1117);
-      overflow:hidden;
-    }
-
+    *{box-sizing:border-box;}
+    html,body{height:100%;margin:0;font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial; color:var(--text); background: linear-gradient(180deg, #0b1117, #0e141b 30% 70%, #0b1117); overflow:hidden;}
     .game-container{
       width:100vw; height:100vh;
       display:grid;
-      grid-template-areas:
-        "top-left   top-player   top-right"
-        "left-player center-table right-player"
-        "bottom-left bottom-player bottom-right";
-      grid-template-columns: 200px 1fr 200px;
-      grid-template-rows: 180px 1fr 200px;
+      grid-template-areas:"top-left top-player top-right" "left-player center-table right-player" "bottom-left bottom-player bottom-right";
+      grid-template-columns:200px 1fr 200px;
+      grid-template-rows:180px 1fr 200px;
       gap:0;
     }
-
     .player-area{
       display:flex;
       flex-direction:column;
@@ -48,83 +35,69 @@
       justify-content:center;
       gap:12px;
       padding:16px;
-      position: relative;
+      position:relative;
     }
-
-    .player-top{ grid-area:top-player }
-    .player-right{ 
-      grid-area:right-player;
-      writing-mode: vertical-lr;
-      text-orientation: mixed;
-    }
-    .player-bottom{ grid-area:bottom-player }
-    .player-left{ 
-      grid-area:left-player;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-    }
-
+    .player-top{ grid-area:top-player;}
+    .player-right{ grid-area:right-player; writing-mode:vertical-lr; text-orientation:mixed; }
+    .player-bottom{ grid-area:bottom-player;}
+    .player-left{ grid-area:left-player; writing-mode:vertical-rl; text-orientation:mixed;}
     .player-info{
       display:flex;
       align-items:center;
       gap:8px;
       padding:8px 12px;
-      background:rgba(255,255,255,.04);
-      border:1px solid rgba(255,255,255,.06);
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.06);
       border-radius:10px;
       font-size:13px;
     }
     .player-info.active{
-      background:rgba(89,217,119,.15);
+      background:rgba(89,217,119,0.15);
       border-color:var(--accent);
-      box-shadow: 0 0 20px rgba(89,217,119,.3);
+      box-shadow: 0 0 20px rgba(89,217,119,0.3);
     }
     .player-info.dealer::after{
-      content: 'D';
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: var(--warn);
-      color: #331f00;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 12px;
-      writing-mode: initial;
+      content:"D";
+      position:absolute;
+      top:10px;
+      right:10px;
+      background:var(--warn);
+      color:#331f00;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      font-size:12px;
+      writing-mode:initial;
     }
-
     .avatar{
-      width:24px;height:24px;border-radius:6px;
-      display:grid;place-items:center;
+      width:24px; height:24px; border-radius:6px;
+      display:grid; place-items:center;
       font-weight:800;
       color:#062116;
-      background: linear-gradient(180deg, #9af7bb, #59d977);
-      border:1px solid rgba(0,0,0,.2);
+      background: linear-gradient(180deg,#9af7bb,#59d977);
+      border:1px solid rgba(0,0,0,0.2);
     }
-
     .hand{
       display:flex;
       gap:8px;
       flex-wrap:wrap;
       justify-content:center;
     }
-
     .player-top .hand, .player-bottom .hand{
       flex-direction:row;
     }
     .player-left .hand, .player-right .hand{
       flex-direction:column;
-      writing-mode: initial;
+      writing-mode:initial;
     }
-
     .card{
       width:70px; height:105px; border-radius:10px;
       background: var(--card);
       border:1px solid #d8caa2;
-      box-shadow: 0 8px 16px rgba(0,0,0,.2);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
       position:relative;
       display:grid; place-items:center;
       font-weight:900;
@@ -133,23 +106,20 @@
       transition: all 0.2s ease;
       cursor:pointer;
     }
-
     .card.unplayable{
-      opacity: 0.5;
-      cursor: not-allowed;
-      background: #ccc;
+      opacity:0.5;
+      cursor:not-allowed;
+      background:#ccc;
     }
-    
     .card.my-card:not(.unplayable):hover{
       transform: translateY(-8px);
-      box-shadow: 0 12px 25px rgba(0,0,0,.4);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.4);
     }
     .card.my-card.selected{
       transform: translateY(-8px);
       outline:3px solid var(--accent-2);
-      box-shadow: 0 12px 25px rgba(46,192,249,.5);
+      box-shadow: 0 12px 25px rgba(46,192,249,0.5);
     }
-
     .card .rank{
       position:absolute; top:6px; left:6px;
       font-size:14px;
@@ -159,128 +129,124 @@
     }
     .card .suit{
       position:absolute; bottom:6px; right:6px;
-      font-size:10px; opacity:.7;
+      font-size:10px; opacity:0.7;
       writing-mode: initial;
     }
-
     .card.suit-oros{ background: linear-gradient(180deg, #fefcf0, #fdfaf3); }
     .card.suit-copas{ background: linear-gradient(180deg, #fef0f0, #fdfaf3); }
     .card.suit-espadas{ background: linear-gradient(180deg, #f0f6fe, #fdfaf3); }
     .card.suit-bastos{ background: linear-gradient(180deg, #f0fef2, #fdfaf3); }
-
-    .card.back{
+    .card.back {
       background:
         repeating-linear-gradient(45deg, #c21b3a 0 8px, #a61532 8px 16px),
         linear-gradient(180deg, #fefefe, #eee);
-      border:1px solid #8b0f27;
+      border: 1px solid #8b0f27;
     }
-
-    .center-table{
-      grid-area:center-table;
-      display:grid;
-      place-items:center;
-      position:relative;
-      background: radial-gradient(600px 400px at 50% 50%, rgba(46,192,249,.06), rgba(46,192,249,0) 70%);
+    .center-table {
+      grid-area: center-table;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: radial-gradient(600px 400px at 50% 50%, rgba(46,192,249,0.06), rgba(46,192,249,0) 70%);
     }
-
-    .table-surface{
-      width:400px; height:300px;
-      border:2px solid rgba(255,255,255,.08);
-      border-radius:20px;
-      display:grid;
-      place-items:center;
-      position:relative;
-      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+    .table-surface {
+      width: 400px;
+      height: 300px;
+      border: 2px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
     }
-
-    .played-cards{
-      display:grid;
+    .played-cards {
+      display: grid;
       grid-template-areas:
         ". top ."
         "left center right"
         ". bottom .";
       grid-template-columns: 1fr auto 1fr;
       grid-template-rows: 1fr auto 1fr;
-      gap:16px;
-      place-items:center;
-      width:100%;
-      height:100%;
+      gap: 16px;
+      place-items: center;
+      width: 100%;
+      height: 100%;
     }
-
-    .played-card-slot{
-      display:flex;
-      flex-direction:column;
-      align-items:center;
-      gap:6px;
+    .played-card-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
       min-height: 120px;
     }
-    .played-card-slot.top{ grid-area:top }
-    .played-card-slot.right{ grid-area:right }
-    .played-card-slot.bottom{ grid-area:bottom }
-    .played-card-slot.left{ grid-area:left }
-
-    .slot-label{
-      font-size:11px;
-      color:var(--muted);
-      opacity:.7;
+    .played-card-slot.top { grid-area: top; }
+    .played-card-slot.right { grid-area: right; }
+    .played-card-slot.bottom { grid-area: bottom; }
+    .played-card-slot.left { grid-area: left; }
+    .slot-label {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.7;
     }
-
-    .game-info{
-      position:absolute;
-      top:20px; right:20px;
-      display:flex;
-      flex-direction:column;
-      gap:8px;
-      align-items:flex-end;
+    .game-info {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
     }
-
-    .trump-display{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      padding:8px 12px;
-      background:rgba(0,0,0,.3);
-      border:1px solid rgba(255,255,255,.1);
-      border-radius:10px;
+    .trump-display {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
       backdrop-filter: blur(10px);
     }
-    
-    .status-display{
-      padding:6px 10px;
-      background:rgba(0,0,0,.2);
-      border:1px solid rgba(255,255,255,.08);
-      border-radius:8px;
-      font-size:12px;
-      color:var(--muted);
+    .status-display {
+      padding: 6px 10px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--muted);
       backdrop-filter: blur(10px);
     }
-
-    /* Controles */
-    .game-controls{
-      position:absolute;
-      bottom:20px; left:20px;
-      display:flex;
-      gap:8px;
+    .game-controls {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      gap: 8px;
     }
-
-    .btn{
+    .btn {
       background: linear-gradient(180deg, var(--accent), #3cd486);
-      color:#072215; font-weight:700;
-      padding:8px 12px; border-radius:8px; border:0; cursor:pointer;
-      font-size:12px;
+      color: #072215;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 0;
+      cursor: pointer;
+      font-size: 12px;
       transition: transform 0.1s ease;
     }
-    .btn:hover{ transform: translateY(-1px) }
-    .btn:disabled{
-      opacity:.4; cursor:not-allowed;
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
       transform: none;
     }
-    .btn.secondary{
+    .btn.secondary {
       background: linear-gradient(180deg, #2ec0f9, #21a7dc);
-      color:#062033;
+      color: #062033;
     }
-
-    .bidding-panel{
+    .bidding-panel {
       position: absolute;
       bottom: 100%;
       left: 50%;
@@ -299,31 +265,37 @@
       height: 36px;
       border-radius: 8px;
     }
-    .bidding-panel .bid-btn:disabled{
+    .bidding-panel .bid-btn:disabled {
       background: var(--danger);
       color: var(--text);
     }
-    
-    @keyframes dealCard{
-      from{ transform: translateX(-100px) rotate(-90deg); opacity:0 }
-      to{ transform: translateX(0) rotate(0deg); opacity:1 }
+    @keyframes dealCard {
+      from {
+        transform: translateX(-100px) rotate(-90deg);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0) rotate(0deg);
+        opacity: 1;
+      }
     }
-    .card.dealing{
+    .card.dealing {
       animation: dealCard 0.5s ease-out;
     }
-    
-    @media (max-width: 1024px){
-      .game-container{
+    @media (max-width: 1024px) {
+      .game-container {
         grid-template-columns: 150px 1fr 150px;
         grid-template-rows: 150px 1fr 180px;
       }
-      .card{ width:60px; height:90px }
+      .card {
+        width: 60px;
+        height: 90px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="game-container">
-    <!-- Jugador 2 (Arriba) -->
     <div class="player-area player-top" id="player-2">
       <div class="player-info" id="info-2">
         <div class="avatar">2</div>
@@ -334,8 +306,6 @@
       </div>
       <div class="hand" id="hand-2"></div>
     </div>
-
-    <!-- Jugador 3 (Derecha) -->
     <div class="player-area player-right" id="player-3">
       <div class="player-info" id="info-3">
         <div class="avatar">3</div>
@@ -346,8 +316,6 @@
       </div>
       <div class="hand" id="hand-3"></div>
     </div>
-
-    <!-- Jugador 1 (Abajo - Humano) -->
     <div class="player-area player-bottom" id="player-1">
       <div class="hand" id="hand-1"></div>
       <div class="player-info" id="info-1">
@@ -358,8 +326,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Jugador 4 (Izquierda) -->
     <div class="player-area player-left" id="player-4">
       <div class="player-info" id="info-4">
         <div class="avatar">4</div>
@@ -370,8 +336,6 @@
       </div>
       <div class="hand" id="hand-4"></div>
     </div>
-
-    <!-- Mesa central -->
     <div class="center-table">
       <div class="table-surface">
         <div class="played-cards">
@@ -382,8 +346,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Información de juego -->
     <div class="game-info">
       <div id="trump-display" class="trump-display" style="display:none;">
         <div class="card" style="width:30px;height:45px;font-size:20px" id="trump-icon"></div>
@@ -394,14 +356,11 @@
       </div>
       <div class="status-display" id="game-status">Inicia la partida</div>
     </div>
-
-    <!-- Controles -->
     <div class="game-controls">
       <button class="btn" onclick="startGame()" id="deal-btn">Empezar Ronda</button>
       <button class="btn" onclick="resetGame()" style="background:var(--danger)">Reset</button>
     </div>
   </div>
-
   <script>
     class LaPozaGame {
       constructor() {
@@ -412,24 +371,33 @@
           { id: 4, name: "Jugador 4", hand: [], isHuman: false }
         ];
         this.deck = this.createSpanishDeck();
+        this.mano = Math.floor(Math.random() * 4) + 1; // Mano inicial aleatoria
         this.resetGame();
+      }
+
+      // Mapeo "jugador a su derecha" en la disposición actual:
+      // 1 (abajo) -> 3 (derecha) -> 2 (arriba) -> 4 (izquierda) -> 1 ...
+      rightOf(playerId) {
+        const map = { 1: 3, 3: 2, 2: 4, 4: 1 };
+        return map[playerId];
       }
 
       resetGame() {
         this.roundSequence = this.generateRoundSequence();
         this.currentRound = 0;
-        this.dealer = 4;
-        this.trickStarter = 1;
-        this.currentTurn = 1;
+        // Nueva mano aleatoria al reiniciar
+        this.mano = Math.floor(Math.random() * 4) + 1;
+        // Mantengo el cálculo de dealer como antes (para la marca "D")
+        this.dealer = this.mano === 1 ? 4 : this.mano - 1;
+        this.currentTurn = this.mano;
         this.trump = null;
         this.playedCards = new Map();
         this.tricksWon = [0, 0, 0, 0];
         this.bids = [null, null, null, null];
         this.scores = [0, 0, 0, 0];
-        this.gameState = 'ended';
-
-        this.players.forEach(p => p.hand = []);
-        document.getElementById('deal-btn').disabled = false;
+        this.gameState = "ended";
+        this.players.forEach((p) => (p.hand = []));
+        document.getElementById("deal-btn").disabled = false;
         this.updateUI();
         this.renderHands();
         this.clearTable();
@@ -437,69 +405,77 @@
 
       generateRoundSequence() {
         const sequence = [];
-        for(let i = 1; i <= 10; i++) sequence.push(i);
-        for(let i = 0; i < 3; i++) sequence.push(10);
-        for(let i = 9; i >= 1; i--) sequence.push(i);
+        for (let i = 1; i <= 10; i++) sequence.push(i);
+        for (let i = 0; i < 3; i++) sequence.push(10);
+        for (let i = 9; i >= 1; i--) sequence.push(i);
         return sequence;
       }
 
       createSpanishDeck() {
-        const suits = ['oros', 'copas', 'espadas', 'bastos'];
-        const suitSymbols = { oros: '🟡', copas: '🍷', espadas: '🗡️', bastos: '🌿' };
+        const suits = ["oros", "copas", "espadas", "bastos"];
+        const suitSymbols = { oros: "🟡", copas: "🍷", espadas: "🗡️", bastos: "🌿" };
         const ranks = [1, 2, 3, 4, 5, 6, 7, 10, 11, 12];
-        const rankNames = { 1: 'A', 2: '2', 3: '3', 4: '4', 5: '5', 6: '6', 7: '7', 10: 'S', 11: 'C', 12: 'R' };
+        const rankNames = { 1: "A", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 10: "S", 11: "C", 12: "R" };
         const rankValues = { 1: 12, 2: 2, 3: 11, 4: 4, 5: 5, 6: 6, 7: 7, 10: 8, 11: 9, 12: 10 };
-        
         const deck = [];
-        suits.forEach(suit => {
-          ranks.forEach(rank => {
+        suits.forEach((suit) => {
+          ranks.forEach((rank) => {
             deck.push({
-              suit,
-              rank,
+              suit: suit,
+              rank: rank,
               name: rankNames[rank],
               symbol: suitSymbols[suit],
-              value: rankValues[rank]
+              value: rankValues[rank],
             });
           });
         });
         return deck;
       }
 
-      shuffle = (array) => array.sort(() => Math.random() - 0.5);
+      // Mezcla Fisher-Yates (mejor que sort random)
+      shuffle(array) {
+        const arr = array.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
 
       startNewRound() {
-        document.getElementById('deal-btn').disabled = true;
+        document.getElementById("deal-btn").disabled = true;
         this.clearTable();
         this.tricksWon = [0, 0, 0, 0];
         this.bids = [null, null, null, null];
-        this.dealer = (this.dealer % 4) + 1;
-
+        if (this.currentRound > 0) {
+          // La mano pasa al jugador de la derecha (según la disposición solicitada)
+          this.mano = this.rightOf(this.mano);
+          this.dealer = this.mano === 1 ? 4 : this.mano - 1;
+        }
+        this.currentTurn = this.mano;
         const cardsPerPlayer = this.roundSequence[this.currentRound];
-        const shuffledDeck = this.shuffle(this.deck);
-        
-        this.players.forEach(player => player.hand = []);
-        
-        for(let i = 0; i < cardsPerPlayer; i++) {
-          for(let p_idx = 0; p_idx < 4; p_idx++) {
-            this.players[p_idx].hand.push(shuffledDeck.pop());
+        const shuffledDeck = this.shuffle([...this.deck]);
+        this.players.forEach((player) => (player.hand = []));
+
+        // Reparto comenzando por la mano y siguiendo hacia la derecha (rightOf)
+        const order = this.getPlayerOrder(this.mano); // devuelve IDs en el orden correcto
+        for (let i = 0; i < cardsPerPlayer; i++) {
+          for (const pid of order) {
+            const card = shuffledDeck.pop();
+            if (!card) break;
+            this.players[pid - 1].hand.push(card);
           }
         }
-        
-        this.players.forEach(p => p.hand.sort((a,b) => a.suit.localeCompare(b.suit) || b.value - a.value));
 
-        this.trump = shuffledDeck.pop();
-        if(!this.trump) {
-          const lastCard = this.players[this.dealer-1].hand[cardsPerPlayer-1];
-          this.trump = { suit: lastCard.suit, symbol: lastCard.symbol };
-        }
-        
+        this.players.forEach((p) => p.hand.sort((a, b) => a.suit.localeCompare(b.suit) || b.value - a.value));
+        this.trump = shuffledDeck.pop() ?? { ...this.players[this.dealer - 1].hand[cardsPerPlayer - 1] };
         this.renderHands();
         this.startBiddingPhase();
       }
 
       startBiddingPhase() {
-        this.gameState = 'bidding';
-        this.biddingOrder = this.getPlayerOrder( (this.dealer % 4) + 1 );
+        this.gameState = "bidding";
+        this.biddingOrder = this.getPlayerOrder(this.mano);
         this.nextBidder();
       }
 
@@ -508,10 +484,8 @@
           this.startPlayingPhase();
           return;
         }
-
         this.currentTurn = this.biddingOrder.shift();
         this.updateTurnDisplay();
-        
         const player = this.players[this.currentTurn - 1];
         if (player.isHuman) {
           this.showHumanBiddingPanel();
@@ -521,207 +495,168 @@
       }
 
       showHumanBiddingPanel() {
-        const playerArea = document.getElementById('player-1');
-        let panel = playerArea.querySelector('.bidding-panel');
+        const playerArea = document.getElementById("player-1");
+        let panel = playerArea.querySelector(".bidding-panel");
         if (!panel) {
-          panel = document.createElement('div');
-          panel.className = 'bidding-panel';
+          panel = document.createElement("div");
+          panel.className = "bidding-panel";
           playerArea.appendChild(panel);
         }
-        panel.innerHTML = '';
+        panel.innerHTML = "";
         const cardsThisRound = this.roundSequence[this.currentRound];
-        
         const forbiddenBid = this.getForbiddenBid();
-        
         for (let i = 0; i <= cardsThisRound; i++) {
-          const btn = document.createElement('button');
-          btn.className = 'btn bid-btn';
+          const btn = document.createElement("button");
+          btn.className = "btn bid-btn";
           btn.innerText = i;
-          if (this.currentTurn === this.dealer && i === forbiddenBid) {
-            btn.disabled = true;
-          }
+          if (this.currentTurn === this.dealer && i === forbiddenBid) btn.disabled = true;
           btn.onclick = () => this.placeBid(i);
           panel.appendChild(btn);
         }
       }
 
       botMakeBid() {
-        const player = this.players[this.currentTurn-1];
+        const player = this.players[this.currentTurn - 1];
         const cardsThisRound = this.roundSequence[this.currentRound];
         const forbiddenBid = this.getForbiddenBid();
-        
-        let potentialTricks = player.hand.filter(c => c.rank === 1 || c.suit === this.trump.suit).length;
+        // Heurística sencilla: cuenta ases y cartas del triunfo
+        let potentialTricks = player.hand.filter((c) => c.rank === 1 || (this.trump && c.suit === this.trump.suit)).length;
         let bid = Math.min(potentialTricks, cardsThisRound);
-
-        if(this.currentTurn === this.dealer && bid === forbiddenBid) {
-            bid = (bid + 1) % (cardsThisRound + 1);
+        if (this.currentTurn === this.dealer && bid === forbiddenBid) {
+          bid = (bid + 1) % (cardsThisRound + 1);
         }
-        
-        setTimeout(() => this.placeBid(bid), 1000);
+        setTimeout(() => this.placeBid(bid), 800);
       }
 
       getForbiddenBid() {
-        if(this.currentTurn === this.dealer) {
-            const currentBidSum = this.bids.reduce((sum, b) => sum + (b !== null ? b : 0), 0);
-            const cardsThisRound = this.roundSequence[this.currentRound];
-            const forbidden = cardsThisRound - currentBidSum;
-            return forbidden;
+        if (this.currentTurn === this.dealer) {
+          const currentBidSum = this.bids.reduce((sum, b) => sum + (b !== null ? b : 0), 0);
+          const cardsThisRound = this.roundSequence[this.currentRound];
+          const forbidden = cardsThisRound - currentBidSum;
+          return forbidden;
         }
         return -1;
       }
 
       placeBid(bid) {
         this.bids[this.currentTurn - 1] = bid;
-        const panel = document.getElementById('player-1').querySelector('.bidding-panel');
+        const panel = document.getElementById("player-1").querySelector(".bidding-panel");
         if (panel) panel.remove();
-        
         this.updateUI();
         this.nextBidder();
       }
 
       startPlayingPhase() {
-        this.gameState = 'playing';
-        this.trickStarter = (this.dealer % 4) + 1;
-        this.currentTurn = this.trickStarter;
+        this.gameState = "playing";
+        this.currentTurn = this.mano;
+        this.trickStarter = this.mano;
         this.updateTurnDisplay();
         this.updateUI();
         this.renderHands();
-        
-        if (!this.players[this.currentTurn - 1].isHuman) {
-          this.botPlayCard();
-        }
+        if (!this.players[this.currentTurn - 1].isHuman) this.botPlayCard();
       }
 
       selectCard(cardIndex) {
-        if (this.currentTurn !== 1 || this.gameState !== 'playing') return;
-        
+        if (this.currentTurn !== 1 || this.gameState !== "playing") return;
         const card = this.players[0].hand[cardIndex];
-        if(!this.isCardPlayable(card, this.players[0].hand)) return;
-
+        if (!this.isCardPlayable(card, this.players[0].hand)) return;
         this.playCard(1, cardIndex);
       }
 
       playCard(playerId, cardIndex) {
         const player = this.players[playerId - 1];
         const card = player.hand.splice(cardIndex, 1)[0];
-        
         this.playedCards.set(playerId, card);
-        
         this.renderPlayedCard(playerId, card);
         this.renderHands();
-        
         if (this.playedCards.size === 4) {
           this.updateTurnDisplay();
-          setTimeout(() => this.evaluateTrick(), 2000);
+          setTimeout(() => this.evaluateTrick(), 1200);
         } else {
           this.nextTurn();
         }
       }
 
+      // Avanza al siguiente jugador **a la derecha** (rightOf)
       nextTurn() {
-        this.currentTurn = (this.currentTurn % 4) + 1;
+        this.currentTurn = this.rightOf(this.currentTurn);
         this.updateTurnDisplay();
         this.renderHands();
-        
-        if (!this.players[this.currentTurn - 1].isHuman) {
-          this.botPlayCard();
-        }
+        if (!this.players[this.currentTurn - 1].isHuman) this.botPlayCard();
       }
 
-      // MODIFICADO: IA de juego del bot más robusta
       botPlayCard() {
         const player = this.players[this.currentTurn - 1];
         if (player.hand.length === 0) return;
-        
-        // Encuentra todas las cartas que el bot puede jugar legalmente
-        const playableCards = player.hand.filter(card => this.isCardPlayable(card, player.hand));
-        
+        const playableCards = player.hand.filter((card) => this.isCardPlayable(card, player.hand));
         if (playableCards.length > 0) {
-            // Estrategia simple: jugar la carta jugable de mayor valor
-            playableCards.sort((a,b) => b.value - a.value);
-            const cardToPlay = playableCards[0];
-            
-            // Encuentra el índice actual de esa carta en la mano del bot
-            const cardIndex = player.hand.indexOf(cardToPlay);
-
-            if (cardIndex > -1) {
-                setTimeout(() => this.playCard(this.currentTurn, cardIndex), 1500);
-            }
+          playableCards.sort((a, b) => b.value - a.value);
+          const cardToPlay = playableCards[0];
+          const cardIndex = player.hand.indexOf(cardToPlay);
+          if (cardIndex > -1) setTimeout(() => this.playCard(this.currentTurn, cardIndex), 900 + Math.random()*800);
+        } else {
+          // si por alguna razón no hay jugable, juega la primera
+          setTimeout(() => this.playCard(this.currentTurn, 0), 700);
         }
       }
 
       evaluateTrick() {
-        const leadSuit = this.playedCards.get(this.trickStarter).suit;
-        
+        const leadCard = this.playedCards.get(this.trickStarter);
+        const leadSuit = leadCard.suit;
         let winnerId = -1;
-
         const playedTrumps = [];
         for (const [playerId, card] of this.playedCards.entries()) {
-            if (card.suit === this.trump.suit) {
-                playedTrumps.push({playerId, card});
-            }
+          if (this.trump && card.suit === this.trump.suit) {
+            playedTrumps.push({ playerId, card });
+          }
         }
-        
         if (playedTrumps.length > 0) {
-            playedTrumps.sort((a,b) => b.card.value - a.card.value);
-            winnerId = playedTrumps[0].playerId;
+          playedTrumps.sort((a, b) => b.card.value - a.card.value);
+          winnerId = playedTrumps[0].playerId;
         } else {
-            const playedLeadSuitCards = [];
-            for (const [playerId, card] of this.playedCards.entries()) {
-                if (card.suit === leadSuit) {
-                    playedLeadSuitCards.push({playerId, card});
-                }
+          const playedLeadSuitCards = [];
+          for (const [playerId, card] of this.playedCards.entries()) {
+            if (card.suit === leadSuit) {
+              playedLeadSuitCards.push({ playerId, card });
             }
-            playedLeadSuitCards.sort((a,b) => b.card.value - a.card.value);
-            winnerId = playedLeadSuitCards[0].playerId;
+          }
+          playedLeadSuitCards.sort((a, b) => b.card.value - a.card.value);
+          winnerId = playedLeadSuitCards[0].playerId;
         }
-
         this.tricksWon[winnerId - 1]++;
         this.trickStarter = winnerId;
         this.currentTurn = winnerId;
-        
         this.updateUI();
-        
         setTimeout(() => {
           this.clearTable();
-          if (this.players[0].hand.length === 0) {
-            this.endRound();
-          } else {
+          if (this.players[0].hand.length === 0) this.endRound();
+          else {
             this.updateTurnDisplay();
             this.renderHands();
-            if(!this.players[this.currentTurn - 1].isHuman) {
-              this.botPlayCard();
-            }
+            if (!this.players[this.currentTurn - 1].isHuman) this.botPlayCard();
           }
-        }, 2000);
+        }, 1000);
       }
 
       endRound() {
-        this.gameState = 'ended';
-        for(let i = 0; i < 4; i++) {
+        this.gameState = "ended";
+        for (let i = 0; i < 4; i++) {
           const bid = this.bids[i];
           const won = this.tricksWon[i];
-          if (bid === won) {
-            this.scores[i] += 10 + (won * 5);
-          } else {
-            this.scores[i] -= 5 * Math.abs(bid - won);
-          }
+          if (bid === won) this.scores[i] += 10 + won * 5;
+          else this.scores[i] -= 5 * Math.abs(bid - won);
         }
-        
         this.currentRound++;
-        if(this.currentRound >= this.roundSequence.length) {
-            document.getElementById('game-status').textContent = "¡Fin de la partida!";
-        } else {
-            document.getElementById('deal-btn').disabled = false;
-        }
+        if (this.currentRound >= this.roundSequence.length)
+          document.getElementById("game-status").textContent = "¡Fin de la partida!";
+        else document.getElementById("deal-btn").disabled = false;
         this.updateUI();
       }
-      
+
       renderHands() {
         this.players.forEach((player) => {
           const handElement = document.getElementById(`hand-${player.id}`);
-          handElement.innerHTML = '';
-          
+          handElement.innerHTML = "";
           player.hand.forEach((card, cardIndex) => {
             const cardEl = this.createCardElement(card, player, cardIndex);
             handElement.appendChild(cardEl);
@@ -730,117 +665,106 @@
       }
 
       createCardElement(card, player, cardIndex) {
-        const cardEl = document.createElement('div');
+        const cardEl = document.createElement("div");
         cardEl.className = `card suit-${card.suit}`;
-        
         if (player.isHuman) {
           cardEl.innerHTML = `<div class="rank">${card.name}</div><div class="symbol">${card.symbol}</div><div class="suit">${card.suit.charAt(0).toUpperCase() + card.suit.slice(1)}</div>`;
-          cardEl.classList.add('my-card');
+          cardEl.classList.add("my-card");
           cardEl.onclick = () => this.selectCard(cardIndex);
-          if (this.gameState === 'playing' && this.currentTurn === player.id && !this.isCardPlayable(card, player.hand)) {
-            cardEl.classList.add('unplayable');
-          }
+          if (this.gameState === "playing" && this.currentTurn === player.id && !this.isCardPlayable(card, player.hand))
+            cardEl.classList.add("unplayable");
         } else {
-          cardEl.classList.add('back');
+          cardEl.classList.add("back");
         }
         return cardEl;
-      }
-      
-      isCardPlayable(card, hand) {
-        if(this.playedCards.size === 0) return true;
-
-        const leadCard = this.playedCards.get(this.trickStarter);
-        const leadSuit = leadCard.suit;
-
-        const hasLeadSuit = hand.some(c => c.suit === leadSuit);
-        if (hasLeadSuit) {
-            return card.suit === leadSuit;
-        }
-
-        const hasTrump = hand.some(c => c.suit === this.trump.suit);
-        if(!hasTrump) return true;
-
-        if(card.suit !== this.trump.suit) return false;
-
-        const trumpsOnTable = Array.from(this.playedCards.values()).filter(c => c.suit === this.trump.suit);
-        if(trumpsOnTable.length === 0) return true;
-
-        const maxTrumpOnTable = trumpsOnTable.sort((a,b) => b.value - a.value)[0];
-        const hasHigherTrump = hand.some(c => c.suit === this.trump.suit && c.value > maxTrumpOnTable.value);
-
-        if(hasHigherTrump) {
-            return card.value > maxTrumpOnTable.value;
-        } else {
-            return card.suit === this.trump.suit;
-        }
       }
 
       renderPlayedCard(playerId, card) {
         const slotElement = document.getElementById(`played-${playerId}`);
-        const cardEl = this.createCardElement(card, this.players[playerId - 1], -1);
-        cardEl.style.cursor = 'default';
+        slotElement.innerHTML = "";
+        const cardEl = document.createElement("div");
+        cardEl.className = `card suit-${card.suit}`;
+        cardEl.innerHTML = `
+          <div class="rank">${card.name}</div>
+          <div class="symbol">${card.symbol}</div>
+          <div class="suit">${card.suit.charAt(0).toUpperCase() + card.suit.slice(1)}</div>
+        `;
         slotElement.appendChild(cardEl);
+      }
+
+      isCardPlayable(card, hand) {
+        if (this.playedCards.size === 0) return true;
+        const leadCard = this.playedCards.get(this.trickStarter);
+        const leadSuit = leadCard.suit;
+        const hasLeadSuit = hand.some((c) => c.suit === leadSuit);
+        if (hasLeadSuit) return card.suit === leadSuit;
+        const hasTrump = hand.some((c) => this.trump && c.suit === this.trump.suit);
+        if (!hasTrump) return true;
+        if (card.suit !== this.trump.suit) return false;
+        const trumpsOnTable = Array.from(this.playedCards.values()).filter((c) => this.trump && c.suit === this.trump.suit);
+        if (trumpsOnTable.length === 0) return true;
+        const maxTrumpOnTable = trumpsOnTable.sort((a, b) => b.value - a.value)[0];
+        const hasHigherTrump = hand.some((c) => this.trump && c.suit === this.trump.suit && c.value > maxTrumpOnTable.value);
+        if (hasHigherTrump) return card.value > maxTrumpOnTable.value;
+        return card.suit === this.trump.suit;
       }
 
       updateUI() {
         const cardsThisRound = this.roundSequence[this.currentRound];
-        let statusText = `Ronda ${this.currentRound + 1}/${this.roundSequence.length} · ${cardsThisRound} carta${cardsThisRound > 1 ? 's' : ''}`;
-        if(this.gameState === 'bidding') statusText = `Fase de apuestas... Turno de ${this.players[this.currentTurn-1].name}`;
-        if(this.gameState === 'playing') statusText += ` · Turno de ${this.players[this.currentTurn-1].name}`;
-        document.getElementById('game-status').textContent = statusText;
-        
-        for(let i = 1; i <= 4; i++) {
-          document.getElementById(`bid-${i}`).textContent = this.bids[i - 1] !== null ? this.bids[i-1] : '-';
+        let statusText = `Ronda ${this.currentRound + 1}/${this.roundSequence.length} · ${cardsThisRound} carta${cardsThisRound > 1 ? "s" : ""}`;
+        if (this.gameState === "bidding") statusText = `Fase de apuestas... Turno de ${this.players[this.currentTurn - 1].name}`;
+        if (this.gameState === "playing") statusText += ` · Turno de ${this.players[this.currentTurn - 1].name}`;
+        document.getElementById("game-status").textContent = statusText;
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById(`bid-${i}`).textContent = this.bids[i - 1] !== null ? this.bids[i - 1] : "-";
           document.getElementById(`won-${i}`).textContent = this.tricksWon[i - 1];
         }
-        
-        const trumpDisplay = document.getElementById('trump-display');
+        const trumpDisplay = document.getElementById("trump-display");
         if (this.trump) {
-          trumpDisplay.style.display = 'flex';
-          document.getElementById('trump-suit').textContent = this.trump.suit.charAt(0).toUpperCase() + this.trump.suit.slice(1);
-          document.getElementById('trump-icon').innerHTML = this.trump.symbol;
-          document.getElementById('trump-icon').className = `card suit-${this.trump.suit}`;
-        } else {
-          trumpDisplay.style.display = 'none';
-        }
-
-        console.log("Puntuaciones:", this.scores);
+          trumpDisplay.style.display = "flex";
+          document.getElementById("trump-suit").textContent = this.trump.suit.charAt(0).toUpperCase() + this.trump.suit.slice(1);
+          document.getElementById("trump-icon").innerHTML = this.trump.symbol;
+          document.getElementById("trump-icon").className = `card suit-${this.trump.suit}`;
+        } else trumpDisplay.style.display = "none";
       }
 
       updateTurnDisplay() {
-        for(let i = 1; i <= 4; i++) {
+        for (let i = 1; i <= 4; i++) {
           const info = document.getElementById(`info-${i}`);
-          info.classList.toggle('active', i === this.currentTurn);
-          info.classList.toggle('dealer', i === this.dealer);
+          info.classList.toggle("active", i === this.currentTurn);
+          info.classList.toggle("dealer", i === this.dealer);
         }
         this.updateUI();
       }
-      
+
       clearTable() {
         this.playedCards.clear();
-        for(let i = 1; i <= 4; i++) {
+        for (let i = 1; i <= 4; i++) {
           const slot = document.getElementById(`played-${i}`);
-          const card = slot.querySelector('.card');
-          if (card) card.remove();
+          slot.innerHTML = `<div class="slot-label">Jugador ${i === 1 ? "Tú" : i}</div>`;
         }
       }
-      
+
+      // Devuelve el orden de jugadores empezando por startPlayerId
+      // y siguiendo hacia la derecha (rightOf)
       getPlayerOrder(startPlayerId) {
         const order = [];
-        let current = startPlayerId;
-        for(let i = 0; i < 4; i++) {
-            order.push(current);
-            current = (current % 4) + 1;
+        let next = startPlayerId;
+        for (let i = 0; i < 4; i++) {
+          order.push(next);
+          next = this.rightOf(next);
         }
         return order;
       }
     }
 
     const game = new LaPozaGame();
-
-    function startGame() { game.startNewRound(); }
-    function resetGame() { if (confirm('¿Reiniciar partida?')) { game.resetGame(); } }
-
+    function startGame() {
+      game.startNewRound();
+    }
+    function resetGame() {
+      if (confirm("¿Reiniciar partida?")) game.resetGame();
+    }
     game.updateTurnDisplay();
   </script>
 </body>
